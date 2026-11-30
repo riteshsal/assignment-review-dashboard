@@ -1,6 +1,10 @@
 import streamlit as st
 import pandas as pd
 
+if st.button("🔄 Refresh Data"):
+    st.cache_data.clear()
+    st.rerun()
+
 st.set_page_config(
     page_title="Assignment Review Dashboard",
     layout="wide"
