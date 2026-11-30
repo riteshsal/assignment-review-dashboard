@@ -1,0 +1,20 @@
+[project]
+name = "assignment-review-dashboard"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "riteshsal", email = "riteshsalve86@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pandas>=3.1.1",
+    "streamlit>=1.67.0",
+]
+
+[project.scripts]
+assignment-review-dashboard = "assignment_review_dashboard:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
