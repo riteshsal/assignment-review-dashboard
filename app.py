@@ -13,7 +13,11 @@ st.write("AI-assisted candidate assignment review system")
 SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ4mvaJ-D26o-CyptjN67WPA-KLQPyqy29CUm0cP2TZLPO28KFYw5JlrBBmzyEO5tocbgyrhG7uJIcV/pub?output=csv"
 
 # Load candidate submissions
-df = pd.read_csv(SHEET_URL)
+@st.cache_data(ttl=10)
+def load_data():
+    return pd.read_csv(SHEET_URL)
+
+df = load_data()
 
 # Dashboard metrics
 total_candidates = len(df)
