@@ -43,6 +43,12 @@ st.subheader("Candidate Submissions")
 
 st.dataframe(
     df,
+    column_config={
+        "Assignment Submission (PDF) ": st.column_config.LinkColumn(
+            "Assignment PDF",
+            display_text="📄 Open PDF"
+        )
+    },
     use_container_width=True,
     hide_index=True
 )
