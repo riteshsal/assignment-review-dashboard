@@ -27,8 +27,8 @@ scopes = [
     "https://www.googleapis.com/auth/spreadsheets"
 ]
 
-credentials = Credentials.from_service_account_file(
-    "service_account.json",
+credentials = Credentials.from_service_account_info(
+    st.secrets["gcp_service_account"],
     scopes=scopes
 )
 
