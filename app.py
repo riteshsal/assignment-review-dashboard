@@ -184,15 +184,16 @@ def save_review(email, marks, feedback):
     )
 
 def get_review(email):
-    row = sheet.find(email).row
+    row = df[df["Email"] == email]
 
-    marks_column = sheet.find("Marks").col
-    feedback_column = sheet.find("HR Feedback").col
-    status_column = sheet.find("Review Status").col
+    if row.empty:
+        return "", "", ""
 
-    marks = sheet.cell(row, marks_column).value
-    feedback = sheet.cell(row, feedback_column).value
-    status = sheet.cell(row, status_column).value
+    row = row.iloc[0]
+
+    marks = row.get("Marks", "")
+    feedback = row.get("HR Feedback", "")
+    status = row.get("Review Status", "")
 
     return marks, feedback, status
 
