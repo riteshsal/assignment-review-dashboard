@@ -43,7 +43,7 @@ sheet = gc.open_by_key(SHEET_ID).sheet1
 # -----------------------------
 
 client = Groq(
-    api_key=os.getenv("GROQ_API_KEY")
+    api_key=st.secrets["GROQ_API_KEY"]
 )
 
 # -----------------------------
