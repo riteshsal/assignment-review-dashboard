@@ -343,7 +343,7 @@ for index, row in df.iterrows():
         "Marks",
         min_value=0,
         max_value=100,
-        value=int(existing_marks) if existing_marks else 0,
+        value=int(float(existing_marks)) if existing_marks else 0,
         key=f"marks_{index}"
     )
 
