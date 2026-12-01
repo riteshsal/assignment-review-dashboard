@@ -197,6 +197,12 @@ def get_review(email):
 
     return marks, feedback, status
 
+def safe_marks(value):
+    try:
+        return int(float(value))
+    except (ValueError, TypeError):
+        return 0
+
 # -----------------------------
 # Refresh Button
 # -----------------------------
@@ -221,11 +227,14 @@ st.write(
 
 total_candidates = len(df)
 
-review_status_column = sheet.find("Review Status").col
-
-review_statuses = sheet.col_values(review_status_column)
-
-reviewed_count = review_statuses.count("Reviewed")
+reviewed_count = (
+    df["Review Status"]
+    .fillna("")
+    .astype(str)
+    .str.strip()
+    .eq("Reviewed")
+    .sum()
+)
 
 pending_count = total_candidates - reviewed_count
 
@@ -340,11 +349,11 @@ for index, row in df.iterrows():
         st.success("✅ Reviewed")
 
     marks = st.number_input(
-        "Marks",
-        min_value=0,
-        max_value=100,
-        value=int(float(existing_marks)) if existing_marks else 0,
-        key=f"marks_{index}"
+    "Marks",
+    min_value=0,
+    max_value=100,
+    value=safe_marks(existing_marks),
+    key=f"marks_{index}"
     )
 
     feedback = st.text_area(
